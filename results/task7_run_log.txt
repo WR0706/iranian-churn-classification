@@ -1,0 +1,125 @@
+2026-12-21 17:13:42,403 | INFO | Dummy fold 1: PR-AUC=0.1579 Recall=0.0000 F1=0.0000 params={}
+2026-12-21 17:13:42,416 | INFO | Dummy fold 2: PR-AUC=0.1579 Recall=0.0000 F1=0.0000 params={}
+2026-12-21 17:13:42,425 | INFO | Dummy fold 3: PR-AUC=0.1557 Recall=0.0000 F1=0.0000 params={}
+2026-12-21 17:13:42,435 | INFO | Dummy fold 4: PR-AUC=0.1557 Recall=0.0000 F1=0.0000 params={}
+2026-12-21 17:13:42,444 | INFO | Dummy fold 5: PR-AUC=0.1557 Recall=0.0000 F1=0.0000 params={}
+2026-12-21 17:13:42,444 | INFO | Dummy nested CV done in 0.1s
+2026-12-21 17:14:40,895 | INFO | Dummy fold 1: PR-AUC=0.1579 Recall=0.0000 F1=0.0000 params={}
+2026-12-21 17:14:40,907 | INFO | Dummy fold 2: PR-AUC=0.1579 Recall=0.0000 F1=0.0000 params={}
+2026-12-21 17:14:40,918 | INFO | Dummy fold 3: PR-AUC=0.1557 Recall=0.0000 F1=0.0000 params={}
+2026-12-21 17:14:40,929 | INFO | Dummy fold 4: PR-AUC=0.1557 Recall=0.0000 F1=0.0000 params={}
+2026-12-21 17:14:40,937 | INFO | Dummy fold 5: PR-AUC=0.1557 Recall=0.0000 F1=0.0000 params={}
+2026-12-21 17:14:40,937 | INFO | Dummy nested CV done in 0.1s
+2026-12-21 17:14:45,462 | INFO | KNN fold 1: PR-AUC=0.8549 Recall=0.7778 F1=0.8175 params={'model__metric': 'manhattan', 'model__n_neighbors': 5, 'model__weights': 'distance'}
+2026-12-21 17:14:49,568 | INFO | KNN fold 2: PR-AUC=0.9319 Recall=0.7222 F1=0.8062 params={'model__metric': 'euclidean', 'model__n_neighbors': 5, 'model__weights': 'distance'}
+2026-12-21 17:14:53,797 | INFO | KNN fold 3: PR-AUC=0.9180 Recall=0.8451 F1=0.8696 params={'model__metric': 'manhattan', 'model__n_neighbors': 5, 'model__weights': 'distance'}
+2026-12-21 17:14:57,379 | INFO | KNN fold 4: PR-AUC=0.9197 Recall=0.8732 F1=0.8611 params={'model__metric': 'manhattan', 'model__n_neighbors': 5, 'model__weights': 'distance'}
+2026-12-21 17:15:00,962 | INFO | KNN fold 5: PR-AUC=0.8277 Recall=0.6901 F1=0.7313 params={'model__metric': 'manhattan', 'model__n_neighbors': 5, 'model__weights': 'distance'}
+2026-12-21 17:15:00,962 | INFO | KNN nested CV done in 20.0s
+2026-12-21 17:15:01,175 | INFO | NB fold 1: PR-AUC=0.5247 Recall=0.7083 F1=0.5484 params={'model__alpha': 2.0}
+2026-12-21 17:15:01,419 | INFO | NB fold 2: PR-AUC=0.6231 Recall=0.8889 F1=0.6305 params={'model__alpha': 1.0}
+2026-12-21 17:18:32,900 | INFO | Dummy fold 1: PR-AUC=0.1579 Recall=0.0000 F1=0.0000 params={}
+2026-12-21 17:18:32,916 | INFO | Dummy fold 2: PR-AUC=0.1579 Recall=0.0000 F1=0.0000 params={}
+2026-12-21 17:18:32,928 | INFO | Dummy fold 3: PR-AUC=0.1557 Recall=0.0000 F1=0.0000 params={}
+2026-12-21 17:18:32,939 | INFO | Dummy fold 4: PR-AUC=0.1557 Recall=0.0000 F1=0.0000 params={}
+2026-12-21 17:18:32,953 | INFO | Dummy fold 5: PR-AUC=0.1557 Recall=0.0000 F1=0.0000 params={}
+2026-12-21 17:18:32,953 | INFO | Dummy nested CV done in 0.1s
+2026-12-21 17:18:39,466 | INFO | KNN fold 1: PR-AUC=0.8549 Recall=0.7778 F1=0.8175 params={'model__metric': 'manhattan', 'model__n_neighbors': 5, 'model__weights': 'distance'}
+2026-12-21 17:18:49,292 | INFO | KNN fold 2: PR-AUC=0.9319 Recall=0.7222 F1=0.8062 params={'model__metric': 'euclidean', 'model__n_neighbors': 5, 'model__weights': 'distance'}
+2026-12-21 17:18:58,050 | INFO | KNN fold 3: PR-AUC=0.9180 Recall=0.8451 F1=0.8696 params={'model__metric': 'manhattan', 'model__n_neighbors': 5, 'model__weights': 'distance'}
+2026-12-21 17:19:03,209 | INFO | KNN fold 4: PR-AUC=0.9197 Recall=0.8732 F1=0.8611 params={'model__metric': 'manhattan', 'model__n_neighbors': 5, 'model__weights': 'distance'}
+2026-12-21 17:19:12,313 | INFO | KNN fold 5: PR-AUC=0.8277 Recall=0.6901 F1=0.7313 params={'model__metric': 'manhattan', 'model__n_neighbors': 5, 'model__weights': 'distance'}
+2026-12-21 17:19:12,314 | INFO | KNN nested CV done in 39.4s
+2026-12-21 17:19:12,960 | INFO | NB fold 1: PR-AUC=0.5247 Recall=0.7083 F1=0.5484 params={'model__alpha': 2.0}
+2026-12-21 17:19:13,507 | INFO | NB fold 2: PR-AUC=0.6231 Recall=0.8889 F1=0.6305 params={'model__alpha': 1.0}
+2026-12-21 17:20:02,326 | INFO | Dummy fold 1: PR-AUC=0.1579 Recall=0.0000 F1=0.0000 params={}
+2026-12-21 17:20:02,337 | INFO | Dummy fold 2: PR-AUC=0.1579 Recall=0.0000 F1=0.0000 params={}
+2026-12-21 17:20:02,346 | INFO | Dummy fold 3: PR-AUC=0.1557 Recall=0.0000 F1=0.0000 params={}
+2026-12-21 17:20:02,357 | INFO | Dummy fold 4: PR-AUC=0.1557 Recall=0.0000 F1=0.0000 params={}
+2026-12-21 17:20:02,368 | INFO | Dummy fold 5: PR-AUC=0.1557 Recall=0.0000 F1=0.0000 params={}
+2026-12-21 17:20:02,368 | INFO | Dummy nested CV done in 0.1s
+2026-12-21 17:20:06,156 | INFO | KNN fold 1: PR-AUC=0.8549 Recall=0.7778 F1=0.8175 params={'model__metric': 'manhattan', 'model__n_neighbors': 5, 'model__weights': 'distance'}
+2026-12-21 17:20:09,994 | INFO | KNN fold 2: PR-AUC=0.9319 Recall=0.7222 F1=0.8062 params={'model__metric': 'euclidean', 'model__n_neighbors': 5, 'model__weights': 'distance'}
+2026-12-21 17:20:13,843 | INFO | KNN fold 3: PR-AUC=0.9180 Recall=0.8451 F1=0.8696 params={'model__metric': 'manhattan', 'model__n_neighbors': 5, 'model__weights': 'distance'}
+2026-12-21 17:20:17,609 | INFO | KNN fold 4: PR-AUC=0.9197 Recall=0.8732 F1=0.8611 params={'model__metric': 'manhattan', 'model__n_neighbors': 5, 'model__weights': 'distance'}
+2026-12-21 17:20:21,371 | INFO | KNN fold 5: PR-AUC=0.8277 Recall=0.6901 F1=0.7313 params={'model__metric': 'manhattan', 'model__n_neighbors': 5, 'model__weights': 'distance'}
+2026-12-21 17:20:21,371 | INFO | KNN nested CV done in 19.0s
+2026-12-21 17:20:21,625 | INFO | NB fold 1: PR-AUC=0.5247 Recall=0.7083 F1=0.5484 params={'model__alpha': 2.0}
+2026-12-21 17:20:21,857 | INFO | NB fold 2: PR-AUC=0.6231 Recall=0.8889 F1=0.6305 params={'model__alpha': 1.0}
+2026-12-21 17:20:22,086 | INFO | NB fold 3: PR-AUC=0.6449 Recall=0.8451 F1=0.5941 params={'model__alpha': 2.0}
+2026-12-21 17:20:22,346 | INFO | NB fold 4: PR-AUC=0.6338 Recall=0.8451 F1=0.6122 params={'model__alpha': 0.5}
+2026-12-21 17:20:22,573 | INFO | NB fold 5: PR-AUC=0.5443 Recall=0.8169 F1=0.5979 params={'model__alpha': 2.0}
+2026-12-21 17:20:22,574 | INFO | NB nested CV done in 1.2s
+2026-12-21 17:20:23,051 | INFO | DT fold 1: PR-AUC=0.8100 Recall=0.8056 F1=0.8000 params={'model__criterion': 'gini', 'model__max_depth': 8, 'model__min_samples_leaf': 5}
+2026-12-21 17:20:23,487 | INFO | DT fold 2: PR-AUC=0.8636 Recall=0.8750 F1=0.8344 params={'model__criterion': 'entropy', 'model__max_depth': None, 'model__min_samples_leaf': 5}
+2026-12-21 17:20:23,951 | INFO | DT fold 3: PR-AUC=0.8507 Recall=0.7746 F1=0.7857 params={'model__criterion': 'gini', 'model__max_depth': 8, 'model__min_samples_leaf': 5}
+2026-12-21 17:20:24,506 | INFO | DT fold 4: PR-AUC=0.7628 Recall=0.6620 F1=0.7231 params={'model__criterion': 'entropy', 'model__max_depth': 8, 'model__min_samples_leaf': 5}
+2026-12-21 17:20:25,008 | INFO | DT fold 5: PR-AUC=0.7505 Recall=0.7465 F1=0.7681 params={'model__criterion': 'entropy', 'model__max_depth': 8, 'model__min_samples_leaf': 5}
+2026-12-21 17:20:25,009 | INFO | DT nested CV done in 2.4s
+2026-12-21 17:20:25,356 | INFO | LR fold 1: PR-AUC=0.8061 Recall=0.5417 F1=0.6555 params={'model__C': 10.0}
+2026-12-21 17:20:25,739 | INFO | LR fold 2: PR-AUC=0.7656 Recall=0.4444 F1=0.5565 params={'model__C': 10.0}
+2026-12-21 17:20:26,101 | INFO | LR fold 3: PR-AUC=0.7639 Recall=0.4930 F1=0.5983 params={'model__C': 10.0}
+2026-12-21 17:20:26,458 | INFO | LR fold 4: PR-AUC=0.7457 Recall=0.4507 F1=0.5614 params={'model__C': 10.0}
+2026-12-21 17:20:26,820 | INFO | LR fold 5: PR-AUC=0.7400 Recall=0.4366 F1=0.5487 params={'model__C': 10.0}
+2026-12-21 17:20:26,820 | INFO | LR nested CV done in 1.8s
+2026-12-21 17:20:30,648 | INFO | SVM fold 1: PR-AUC=0.9368 Recall=0.8333 F1=0.8511 params={'model__C': 10.0, 'model__gamma': 'scale'}
+2026-12-21 17:20:34,312 | INFO | SVM fold 2: PR-AUC=0.9516 Recall=0.8194 F1=0.8613 params={'model__C': 10.0, 'model__gamma': 0.1}
+2026-12-21 17:20:38,188 | INFO | SVM fold 3: PR-AUC=0.8988 Recall=0.7183 F1=0.7907 params={'model__C': 10.0, 'model__gamma': 0.1}
+2026-12-21 17:20:42,020 | INFO | SVM fold 4: PR-AUC=0.9191 Recall=0.8732 F1=0.8794 params={'model__C': 10.0, 'model__gamma': 0.1}
+2026-12-21 17:20:45,819 | INFO | SVM fold 5: PR-AUC=0.8866 Recall=0.7324 F1=0.7820 params={'model__C': 10.0, 'model__gamma': 0.1}
+2026-12-21 17:20:45,819 | INFO | SVM nested CV done in 19.0s
+2026-12-21 17:20:49,698 | INFO | MLP fold 1: PR-AUC=0.8956 Recall=0.7500 F1=0.7883 params={'model__alpha': 0.0001, 'model__hidden_layer_sizes': (64, 32)}
+2026-12-21 17:20:54,251 | INFO | MLP fold 2: PR-AUC=0.9106 Recall=0.7778 F1=0.8235 params={'model__alpha': 0.01, 'model__hidden_layer_sizes': (64, 32)}
+2026-12-21 17:20:58,098 | INFO | MLP fold 3: PR-AUC=0.8955 Recall=0.7465 F1=0.7970 params={'model__alpha': 0.0001, 'model__hidden_layer_sizes': (64, 32)}
+2026-12-21 17:21:01,884 | INFO | MLP fold 4: PR-AUC=0.9155 Recall=0.7887 F1=0.8296 params={'model__alpha': 0.0001, 'model__hidden_layer_sizes': (64, 32)}
+2026-12-21 17:21:05,771 | INFO | MLP fold 5: PR-AUC=0.8267 Recall=0.6338 F1=0.7377 params={'model__alpha': 0.01, 'model__hidden_layer_sizes': (64, 32)}
+2026-12-21 17:21:05,771 | INFO | MLP nested CV done in 20.0s
+2026-12-21 17:21:24,341 | INFO | RF fold 1: PR-AUC=0.9321 Recall=0.7361 F1=0.8154 params={'model__max_depth': 8, 'model__min_samples_leaf': 1, 'model__n_estimators': 500}
+2026-12-21 17:21:42,205 | INFO | RF fold 2: PR-AUC=0.9535 Recall=0.7222 F1=0.8125 params={'model__max_depth': 8, 'model__min_samples_leaf': 1, 'model__n_estimators': 500}
+2026-12-21 17:21:59,559 | INFO | RF fold 3: PR-AUC=0.9101 Recall=0.7465 F1=0.8217 params={'model__max_depth': 8, 'model__min_samples_leaf': 1, 'model__n_estimators': 500}
+2026-12-21 17:22:15,595 | INFO | RF fold 4: PR-AUC=0.9190 Recall=0.7042 F1=0.7752 params={'model__max_depth': 8, 'model__min_samples_leaf': 1, 'model__n_estimators': 200}
+2026-12-21 17:22:33,292 | INFO | RF fold 5: PR-AUC=0.8527 Recall=0.6620 F1=0.7287 params={'model__max_depth': 8, 'model__min_samples_leaf': 1, 'model__n_estimators': 500}
+2026-12-21 17:22:33,292 | INFO | RF nested CV done in 87.5s
+2026-12-21 17:22:33,308 | INFO | FINAL Dummy test PR-AUC=0.1561 Recall=0.0000 F1=0.0000
+2026-12-21 17:22:38,832 | INFO | FINAL KNN test PR-AUC=0.8749 Recall=0.8427 F1=0.8523
+2026-12-21 17:22:39,055 | INFO | FINAL NB test PR-AUC=0.6066 Recall=0.7753 F1=0.5587
+2026-12-21 17:22:39,508 | INFO | FINAL DT test PR-AUC=0.8276 Recall=0.7865 F1=0.7735
+2026-12-21 17:22:39,914 | INFO | FINAL LR test PR-AUC=0.7754 Recall=0.4831 F1=0.6232
+2026-12-21 17:22:45,435 | INFO | FINAL SVM test PR-AUC=0.9259 Recall=0.8202 F1=0.8488
+2026-12-21 17:22:50,325 | INFO | FINAL MLP test PR-AUC=0.8733 Recall=0.6854 F1=0.7821
+2026-12-21 17:23:27,247 | INFO | FINAL RF test PR-AUC=0.9167 Recall=0.6854 F1=0.7871
+2026-12-21 17:23:27,743 | INFO | CORE DONE in 205.6s best=SVM
+2026-12-21 17:24:30,155 | INFO | IMBALANCE LR/none done
+2026-12-21 17:24:30,418 | INFO | IMBALANCE LR/class_weight done
+2026-12-21 17:24:31,186 | INFO | IMBALANCE LR/smote done
+2026-12-21 17:24:37,759 | INFO | IMBALANCE RF/none done
+2026-12-21 17:24:44,442 | INFO | IMBALANCE RF/class_weight done
+2026-12-21 17:26:05,349 | INFO | IMBALANCE LR/none done
+2026-12-21 17:26:05,599 | INFO | IMBALANCE LR/class_weight done
+2026-12-21 17:26:06,313 | INFO | IMBALANCE LR/smote done
+2026-12-21 17:26:13,053 | INFO | IMBALANCE RF/none done
+2026-12-21 17:26:19,800 | INFO | IMBALANCE RF/class_weight done
+2026-12-21 17:26:28,039 | INFO | IMBALANCE RF/smote done
+2026-12-21 17:26:37,254 | INFO | EXTRA DONE in 57.2s
+2026-12-21 17:27:18,014 | INFO | IMBALANCE LR/none done
+2026-12-21 17:27:18,285 | INFO | IMBALANCE LR/class_weight done
+2026-12-21 17:27:19,128 | INFO | IMBALANCE LR/smote done
+2026-12-21 17:27:25,352 | INFO | IMBALANCE RF/none done
+2026-12-21 17:27:31,969 | INFO | IMBALANCE RF/class_weight done
+2026-12-21 17:27:40,449 | INFO | IMBALANCE RF/smote done
+2026-12-21 17:27:51,798 | INFO | EXTRA DONE in 57.1s
+2026-12-21 17:31:43,690 | INFO | IMBALANCE LR/none done
+2026-12-21 17:31:43,960 | INFO | IMBALANCE LR/class_weight done
+2026-12-21 17:31:44,696 | INFO | IMBALANCE LR/smote done
+2026-12-21 17:31:50,711 | INFO | IMBALANCE RF/none done
+2026-12-21 17:31:56,868 | INFO | IMBALANCE RF/class_weight done
+2026-12-21 17:32:05,728 | INFO | IMBALANCE RF/smote done
+2026-12-21 17:32:15,180 | INFO | EXTRA DONE in 78.1s
+2026-12-21 17:33:11,880 | INFO | IMBALANCE LR/none done
+2026-12-21 17:33:12,148 | INFO | IMBALANCE LR/class_weight done
+2026-12-21 17:33:12,830 | INFO | IMBALANCE LR/smote done
+2026-12-21 17:33:18,369 | INFO | IMBALANCE RF/none done
+2026-12-21 17:33:23,981 | INFO | IMBALANCE RF/class_weight done
+2026-12-21 17:33:31,280 | INFO | IMBALANCE RF/smote done
+2026-12-21 17:33:39,960 | INFO | EXTRA DONE in 49.8s
+2026-12-21 17:55:06,452 | INFO | FIGURES DONE

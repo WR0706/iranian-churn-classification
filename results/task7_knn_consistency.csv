@@ -1,0 +1,7 @@
+metric,value
+prediction_agreement,1.0
+max_prob_abs_diff,8.837375276016246e-12
+mean_prob_abs_diff,3.8760417877264234e-14
+n_neighbors,5
+weights,distance
+metric_distance,manhattan

@@ -1,0 +1,130 @@
+|--- Complains <= 0.5000
+|   |--- Status <= 1.5000
+|   |   |--- Subscription Length <= 8.5000
+|   |   |   |--- Frequency of SMS <= 26.0000
+|   |   |   |   |--- weights: [0.0000, 15.0000] class: 1
+|   |   |   |--- Frequency of SMS >  26.0000
+|   |   |   |   |--- weights: [23.0000, 0.0000] class: 0
+|   |   |--- Subscription Length >  8.5000
+|   |   |   |--- Customer Value <= 434.1175
+|   |   |   |   |--- Subscription Length <= 10.5000
+|   |   |   |   |   |--- Seconds of Use <= 2372.0000
+|   |   |   |   |   |   |--- weights: [1.0000, 4.0000] class: 1
+|   |   |   |   |   |--- Seconds of Use >  2372.0000
+|   |   |   |   |   |   |--- weights: [6.0000, 0.0000] class: 0
+|   |   |   |   |--- Subscription Length >  10.5000
+|   |   |   |   |   |--- Customer Value <= 283.6450
+|   |   |   |   |   |   |--- Seconds of Use <= 390.5000
+|   |   |   |   |   |   |   |--- Customer Value <= 26.5250
+|   |   |   |   |   |   |   |   |--- weights: [30.0000, 3.0000] class: 0
+|   |   |   |   |   |   |   |--- Customer Value >  26.5250
+|   |   |   |   |   |   |   |   |--- weights: [3.0000, 3.0000] class: 0
+|   |   |   |   |   |   |--- Seconds of Use >  390.5000
+|   |   |   |   |   |   |   |--- Subscription Length <= 14.5000
+|   |   |   |   |   |   |   |   |--- weights: [20.0000, 4.0000] class: 0
+|   |   |   |   |   |   |   |--- Subscription Length >  14.5000
+|   |   |   |   |   |   |   |   |--- weights: [646.0000, 7.0000] class: 0
+|   |   |   |   |   |--- Customer Value >  283.6450
+|   |   |   |   |   |   |--- Age Group <= 2.5000
+|   |   |   |   |   |   |   |--- Seconds of Use <= 5115.5000
+|   |   |   |   |   |   |   |   |--- weights: [18.0000, 0.0000] class: 0
+|   |   |   |   |   |   |   |--- Seconds of Use >  5115.5000
+|   |   |   |   |   |   |   |   |--- weights: [11.0000, 16.0000] class: 1
+|   |   |   |   |   |   |--- Age Group >  2.5000
+|   |   |   |   |   |   |   |--- weights: [120.0000, 0.0000] class: 0
+|   |   |   |--- Customer Value >  434.1175
+|   |   |   |   |--- weights: [738.0000, 0.0000] class: 0
+|   |--- Status >  1.5000
+|   |   |--- Subscription Length <= 28.5000
+|   |   |   |--- Frequency of use <= 28.5000
+|   |   |   |   |--- Subscription Length <= 27.5000
+|   |   |   |   |   |--- Frequency of SMS <= 20.0000
+|   |   |   |   |   |   |--- weights: [43.0000, 0.0000] class: 0
+|   |   |   |   |   |--- Frequency of SMS >  20.0000
+|   |   |   |   |   |   |--- Frequency of SMS <= 24.0000
+|   |   |   |   |   |   |   |--- weights: [4.0000, 1.0000] class: 0
+|   |   |   |   |   |   |--- Frequency of SMS >  24.0000
+|   |   |   |   |   |   |   |--- weights: [7.0000, 0.0000] class: 0
+|   |   |   |   |--- Subscription Length >  27.5000
+|   |   |   |   |   |--- Age Group <= 3.5000
+|   |   |   |   |   |   |--- weights: [3.0000, 2.0000] class: 0
+|   |   |   |   |   |--- Age Group >  3.5000
+|   |   |   |   |   |   |--- weights: [5.0000, 0.0000] class: 0
+|   |   |   |--- Frequency of use >  28.5000
+|   |   |   |   |--- weights: [6.0000, 3.0000] class: 0
+|   |   |--- Subscription Length >  28.5000
+|   |   |   |--- Seconds of Use <= 324.0000
+|   |   |   |   |--- Age Group <= 3.5000
+|   |   |   |   |   |--- Seconds of Use <= 269.0000
+|   |   |   |   |   |   |--- Age Group <= 2.5000
+|   |   |   |   |   |   |   |--- Subscription Length <= 38.5000
+|   |   |   |   |   |   |   |   |--- weights: [10.0000, 16.0000] class: 1
+|   |   |   |   |   |   |   |--- Subscription Length >  38.5000
+|   |   |   |   |   |   |   |   |--- weights: [1.0000, 6.0000] class: 1
+|   |   |   |   |   |   |--- Age Group >  2.5000
+|   |   |   |   |   |   |   |--- Frequency of SMS <= 6.0000
+|   |   |   |   |   |   |   |   |--- weights: [0.0000, 14.0000] class: 1
+|   |   |   |   |   |   |   |--- Frequency of SMS >  6.0000
+|   |   |   |   |   |   |   |   |--- weights: [2.0000, 4.0000] class: 1
+|   |   |   |   |   |--- Seconds of Use >  269.0000
+|   |   |   |   |   |   |--- Call Failure <= 3.5000
+|   |   |   |   |   |   |   |--- weights: [5.0000, 1.0000] class: 0
+|   |   |   |   |   |   |--- Call Failure >  3.5000
+|   |   |   |   |   |   |   |--- Subscription Length <= 36.5000
+|   |   |   |   |   |   |   |   |--- weights: [1.0000, 6.0000] class: 1
+|   |   |   |   |   |   |   |--- Subscription Length >  36.5000
+|   |   |   |   |   |   |   |   |--- weights: [4.0000, 3.0000] class: 0
+|   |   |   |   |--- Age Group >  3.5000
+|   |   |   |   |   |--- weights: [0.0000, 10.0000] class: 1
+|   |   |   |--- Seconds of Use >  324.0000
+|   |   |   |   |--- Distinct Called Numbers <= 26.5000
+|   |   |   |   |   |--- Call Failure <= 17.5000
+|   |   |   |   |   |   |--- Seconds of Use <= 2682.5000
+|   |   |   |   |   |   |   |--- Age Group <= 3.5000
+|   |   |   |   |   |   |   |   |--- weights: [160.0000, 25.0000] class: 0
+|   |   |   |   |   |   |   |--- Age Group >  3.5000
+|   |   |   |   |   |   |   |   |--- weights: [11.0000, 19.0000] class: 1
+|   |   |   |   |   |   |--- Seconds of Use >  2682.5000
+|   |   |   |   |   |   |   |--- Frequency of SMS <= 10.5000
+|   |   |   |   |   |   |   |   |--- weights: [0.0000, 9.0000] class: 1
+|   |   |   |   |   |   |   |--- Frequency of SMS >  10.5000
+|   |   |   |   |   |   |   |   |--- weights: [2.0000, 3.0000] class: 1
+|   |   |   |   |   |--- Call Failure >  17.5000
+|   |   |   |   |   |   |--- Customer Value <= 130.6450
+|   |   |   |   |   |   |   |--- weights: [0.0000, 14.0000] class: 1
+|   |   |   |   |   |   |--- Customer Value >  130.6450
+|   |   |   |   |   |   |   |--- weights: [4.0000, 2.0000] class: 0
+|   |   |   |   |--- Distinct Called Numbers >  26.5000
+|   |   |   |   |   |--- Frequency of use <= 54.0000
+|   |   |   |   |   |   |--- Seconds of Use <= 1933.0000
+|   |   |   |   |   |   |   |--- weights: [1.0000, 4.0000] class: 1
+|   |   |   |   |   |   |--- Seconds of Use >  1933.0000
+|   |   |   |   |   |   |   |--- weights: [0.0000, 14.0000] class: 1
+|   |   |   |   |   |--- Frequency of use >  54.0000
+|   |   |   |   |   |   |--- weights: [4.0000, 1.0000] class: 0
+|--- Complains >  0.5000
+|   |--- Seconds of Use <= 5983.0000
+|   |   |--- Subscription Length <= 42.5000
+|   |   |   |--- Frequency of use <= 47.5000
+|   |   |   |   |--- Customer Value <= 281.1000
+|   |   |   |   |   |--- weights: [0.0000, 92.0000] class: 1
+|   |   |   |   |--- Customer Value >  281.1000
+|   |   |   |   |   |--- weights: [1.0000, 4.0000] class: 1
+|   |   |   |--- Frequency of use >  47.5000
+|   |   |   |   |--- Customer Value <= 164.5200
+|   |   |   |   |   |--- Frequency of SMS <= 11.5000
+|   |   |   |   |   |   |--- weights: [5.0000, 0.0000] class: 0
+|   |   |   |   |   |--- Frequency of SMS >  11.5000
+|   |   |   |   |   |   |--- weights: [1.0000, 6.0000] class: 1
+|   |   |   |   |--- Customer Value >  164.5200
+|   |   |   |   |   |--- Subscription Length <= 37.5000
+|   |   |   |   |   |   |--- weights: [0.0000, 27.0000] class: 1
+|   |   |   |   |   |--- Subscription Length >  37.5000
+|   |   |   |   |   |   |--- Call Failure <= 14.5000
+|   |   |   |   |   |   |   |--- weights: [4.0000, 4.0000] class: 0
+|   |   |   |   |   |   |--- Call Failure >  14.5000
+|   |   |   |   |   |   |   |--- weights: [0.0000, 12.0000] class: 1
+|   |   |--- Subscription Length >  42.5000
+|   |   |   |--- weights: [4.0000, 3.0000] class: 0
+|   |--- Seconds of Use >  5983.0000
+|   |   |--- weights: [19.0000, 0.0000] class: 0

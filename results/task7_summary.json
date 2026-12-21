@@ -1,0 +1,17 @@
+{
+  "raw_n": 3150,
+  "clean_n": 2850,
+  "deleted_duplicates": 300,
+  "raw_churn": 495,
+  "clean_churn": 446,
+  "clean_churn_rate": 0.15649122807017543,
+  "train_n": 2280,
+  "test_n": 570,
+  "train_churn": 357,
+  "test_churn": 89,
+  "folds": 5,
+  "best_model_by_oof_pr_auc": "SVM",
+  "best_model_cv_pr_auc": 0.9186080345572588,
+  "best_model_test_pr_auc": 0.925911964838958,
+  "elapsed_sec_core": 205.55410742759705
+}

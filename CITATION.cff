@@ -1,0 +1,15 @@
+﻿cff-version: 1.2.0
+message: "If you use this repository, please cite the UCI dataset and the repository."
+title: "Iranian Churn Classification: Multi-classifier Comparison and Decision-cost Analysis"
+type: software
+authors:
+  - literal: "Project Contributors"
+license: MIT
+keywords:
+  - churn prediction
+  - class imbalance
+  - classifier comparison
+  - PR-AUC
+  - cost-sensitive thresholding
+
+

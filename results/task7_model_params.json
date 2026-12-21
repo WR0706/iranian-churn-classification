@@ -1,0 +1,59 @@
+{
+  "Dummy": {
+    "best_params": {},
+    "inner_pr_auc": NaN
+  },
+  "KNN": {
+    "best_params": {
+      "model__metric": "manhattan",
+      "model__n_neighbors": 5,
+      "model__weights": "distance"
+    },
+    "inner_pr_auc": 0.8706764388199421
+  },
+  "NB": {
+    "best_params": {
+      "model__alpha": 2.0
+    },
+    "inner_pr_auc": 0.608524836477678
+  },
+  "DT": {
+    "best_params": {
+      "model__criterion": "gini",
+      "model__max_depth": 8,
+      "model__min_samples_leaf": 5
+    },
+    "inner_pr_auc": 0.7831676195250056
+  },
+  "LR": {
+    "best_params": {
+      "model__C": 10.0
+    },
+    "inner_pr_auc": 0.7608102563114535
+  },
+  "SVM": {
+    "best_params": {
+      "model__C": 10.0,
+      "model__gamma": 0.1
+    },
+    "inner_pr_auc": 0.9161187802655268
+  },
+  "MLP": {
+    "best_params": {
+      "model__alpha": 0.01,
+      "model__hidden_layer_sizes": [
+        64,
+        32
+      ]
+    },
+    "inner_pr_auc": 0.8756139814252916
+  },
+  "RF": {
+    "best_params": {
+      "model__max_depth": 8,
+      "model__min_samples_leaf": 1,
+      "model__n_estimators": 500
+    },
+    "inner_pr_auc": 0.9095085686357981
+  }
+}
