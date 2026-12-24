@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """Cleaning, data dictionary, split and leakage checks."""
 from __future__ import annotations
 
@@ -106,7 +106,7 @@ def make_splits(clean: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, pd.Ser
             "y": pd.concat([y_train, y_test]).values,
         }
     )
-    split_info.to_csv(RESULTS_DIR / "task7_split_indices.csv", index=False)
+    split_info.to_csv(RESULTS_DIR / "churn_split_indices.csv", index=False)
     return X_train, X_test, y_train, y_test, rid_train, rid_test, split_info
 
 
@@ -125,3 +125,4 @@ if __name__ == "__main__":
     print("raw", res.raw.shape, "clean", res.clean.shape, "deleted", res.deleted_duplicates)
     print(res.clean[TARGET].value_counts().to_dict())
     print(data_dictionary(res.clean).to_string())
+

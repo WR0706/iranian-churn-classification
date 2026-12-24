@@ -56,14 +56,14 @@ warnings.filterwarnings("ignore")
 
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 FIGURES_DIR.mkdir(parents=True, exist_ok=True)
-LOG_PATH = RESULTS_DIR / "task7_run_log.txt"
+LOG_PATH = RESULTS_DIR / "churn_run_log.txt"
 
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s | %(levelname)s | %(message)s",
     handlers=[logging.StreamHandler(sys.stdout), logging.FileHandler(LOG_PATH, encoding="utf-8")],
 )
-LOGGER = logging.getLogger("task7")
+LOGGER = logging.getLogger("churn")
 
 
 def pr_auc_scorer(estimator, X, y):
@@ -166,12 +166,12 @@ def stage_core():
     folds = fold_indices(y_train)
 
     # Data quality and dictionary
-    data_dictionary(clean).to_csv(RESULTS_DIR / "task7_data_dictionary.csv", index=False)
+    data_dictionary(clean).to_csv(RESULTS_DIR / "churn_data_dictionary.csv", index=False)
     quality_rows = [
         {"阶段": "去重前", "行数": int(len(res.raw)), "列数": int(res.raw.shape[1]), "缺失单元格": int(res.raw.isna().sum().sum()), "重复行(除record_id)": int(res.raw.drop(columns=["record_id"]).duplicated().sum()), "流失数": int(res.raw["Churn"].sum()), "流失率": float(res.raw["Churn"].mean())},
         {"阶段": "去重后", "行数": int(len(clean)), "列数": int(clean.shape[1]), "缺失单元格": int(clean.isna().sum().sum()), "重复行(除record_id)": int(clean.drop(columns=["record_id"]).duplicated().sum()), "流失数": int(clean["Churn"].sum()), "流失率": float(clean["Churn"].mean())},
     ]
-    pd.DataFrame(quality_rows).to_csv(RESULTS_DIR / "task7_data_quality.csv", index=False)
+    pd.DataFrame(quality_rows).to_csv(RESULTS_DIR / "churn_data_quality.csv", index=False)
     preprocess_log = pd.DataFrame(
         [
             {"处理动作": "列名规范化", "依据": "原始 CSV 列名含双空格", "影响行数": 0, "潜在偏差": "无"},
@@ -181,8 +181,8 @@ def stage_core():
             {"处理动作": "最终建模数据", "依据": "12 个特征 + 二分类标签", "影响行数": 0, "潜在偏差": "去除重复后为 2850 行"},
         ]
     )
-    preprocess_log.to_csv(RESULTS_DIR / "task7_preprocess_log.csv", index=False)
-    split_info.to_csv(RESULTS_DIR / "task7_split_indices.csv", index=False)
+    preprocess_log.to_csv(RESULTS_DIR / "churn_preprocess_log.csv", index=False)
+    split_info.to_csv(RESULTS_DIR / "churn_split_indices.csv", index=False)
 
     fold_rows = []
     oof_dict = {}
@@ -192,7 +192,7 @@ def stage_core():
         fold_rows.extend(rows)
 
     fold_df = pd.DataFrame(fold_rows)
-    fold_df.to_csv(RESULTS_DIR / "task7_cv.csv", index=False)
+    fold_df.to_csv(RESULTS_DIR / "churn_cv.csv", index=False)
 
     # Final models on the whole training set
     model_params = {}
@@ -211,19 +211,19 @@ def stage_core():
         LOGGER.info("FINAL %s test PR-AUC=%.4f Recall=%.4f F1=%.4f", name, m["pr_auc"], m["recall"], m["f1"])
 
     test_df = pd.DataFrame(test_rows)
-    test_df.to_csv(RESULTS_DIR / "task7_test_metrics.csv", index=False)
+    test_df.to_csv(RESULTS_DIR / "churn_test_metrics.csv", index=False)
     defaults = default_model_rows(X_train, y_train, X_test, y_test)
-    defaults.to_csv(RESULTS_DIR / "task7_defaults.csv", index=False)
+    defaults.to_csv(RESULTS_DIR / "churn_defaults.csv", index=False)
 
     # OOF and test prediction files
     oof_df = pd.DataFrame({"record_id": rid_train.values, "y_true": y_train.values})
     for name in ["Dummy"] + MODEL_NAMES:
         oof_df[f"prob_{name}"] = oof_dict[name]
-    oof_df.to_csv(RESULTS_DIR / "task7_oof.csv", index=False)
+    oof_df.to_csv(RESULTS_DIR / "churn_oof.csv", index=False)
     test_df_pred = pd.DataFrame({"record_id": rid_test.values, "y_true": y_test.values})
     for name in ["Dummy"] + MODEL_NAMES:
         test_df_pred[f"prob_{name}"] = test_probs[name]
-    test_df_pred.to_csv(RESULTS_DIR / "task7_test_predictions.csv", index=False)
+    test_df_pred.to_csv(RESULTS_DIR / "churn_test_predictions.csv", index=False)
 
     # Combined CV summary + test metrics
     summary_rows = []
@@ -238,11 +238,11 @@ def stage_core():
             row[f"test_{metric}"] = float(test_row[metric])
         summary_rows.append(row)
     metrics_wide = pd.DataFrame(summary_rows)
-    metrics_wide.to_csv(RESULTS_DIR / "task7_metrics.csv", index=False)
+    metrics_wide.to_csv(RESULTS_DIR / "churn_metrics.csv", index=False)
 
     # Save models and params
-    joblib.dump(models, RESULTS_DIR / "task7_models.joblib", compress=3)
-    with open(RESULTS_DIR / "task7_model_params.json", "w", encoding="utf-8") as f:
+    joblib.dump(models, RESULTS_DIR / "churn_models.joblib", compress=3)
+    with open(RESULTS_DIR / "churn_model_params.json", "w", encoding="utf-8") as f:
         json.dump(model_params, f, ensure_ascii=False, indent=2)
 
     best_model = metrics_wide.loc[metrics_wide["cv_pr_auc_mean"].idxmax(), "model"]
@@ -264,7 +264,7 @@ def stage_core():
         "best_model_test_pr_auc": float(best_row["test_pr_auc"]),
         "elapsed_sec_core": float(time.time() - t0),
     }
-    with open(RESULTS_DIR / "task7_summary.json", "w", encoding="utf-8") as f:
+    with open(RESULTS_DIR / "churn_summary.json", "w", encoding="utf-8") as f:
         json.dump(summary, f, ensure_ascii=False, indent=2)
     LOGGER.info("CORE DONE in %.1fs best=%s", time.time() - t0, best_model)
 
@@ -278,12 +278,12 @@ def stage_extra():
     clean = res.clean
     X_train, X_test, y_train, y_test, rid_train, rid_test, _ = make_splits(clean)
     folds = fold_indices(y_train)
-    summary = json.loads((RESULTS_DIR / "task7_summary.json").read_text(encoding="utf-8"))
+    summary = json.loads((RESULTS_DIR / "churn_summary.json").read_text(encoding="utf-8"))
     best_model = summary["best_model_by_oof_pr_auc"]
-    oof = pd.read_csv(RESULTS_DIR / "task7_oof.csv")
-    test_pred = pd.read_csv(RESULTS_DIR / "task7_test_predictions.csv")
-    metrics_wide = pd.read_csv(RESULTS_DIR / "task7_metrics.csv")
-    models = joblib.load(RESULTS_DIR / "task7_models.joblib")
+    oof = pd.read_csv(RESULTS_DIR / "churn_oof.csv")
+    test_pred = pd.read_csv(RESULTS_DIR / "churn_test_predictions.csv")
+    metrics_wide = pd.read_csv(RESULTS_DIR / "churn_metrics.csv")
+    models = joblib.load(RESULTS_DIR / "churn_models.joblib")
 
     # threshold and cost analysis using OOF and test
     thr_rows = []
@@ -313,12 +313,12 @@ def stage_extra():
         table = threshold_cost_table(oof["y_true"].values, y_prob, THRESHOLDS, ratios=[best_ratio])
         table["model"] = name
         thr_rows.append(table)
-    pd.concat(thr_rows, ignore_index=True).to_csv(RESULTS_DIR / "task7_threshold_cost.csv", index=False)
-    pd.DataFrame(threshold_summary).to_csv(RESULTS_DIR / "task7_threshold_summary.csv", index=False)
+    pd.concat(thr_rows, ignore_index=True).to_csv(RESULTS_DIR / "churn_threshold_cost.csv", index=False)
+    pd.DataFrame(threshold_summary).to_csv(RESULTS_DIR / "churn_threshold_summary.csv", index=False)
 
     # Significance: best vs each other, McNemar on OOF at 0.5 and paired t on fold PR-AUC
     best_oof = oof[f"prob_{best_model}"].values >= 0.5
-    fold_df = pd.read_csv(RESULTS_DIR / "task7_cv.csv")
+    fold_df = pd.read_csv(RESULTS_DIR / "churn_cv.csv")
     sig_rows = []
     pvals = []
     for name in ["Dummy"] + MODEL_NAMES:
@@ -348,7 +348,7 @@ def stage_extra():
     sig_df = pd.DataFrame(sig_rows)
     if len(sig_df):
         sig_df["mcnemar_holm"] = holm_adjust(sig_df["mcnemar_p"].tolist())
-    sig_df.to_csv(RESULTS_DIR / "task7_significance.csv", index=False)
+    sig_df.to_csv(RESULTS_DIR / "churn_significance.csv", index=False)
 
     # Fairness on test predictions by Age Group
     age_groups = X_test["Age Group"].reset_index(drop=True)
@@ -377,7 +377,7 @@ def stage_extra():
                 "mean_pred": float(best_prob[mask].mean()),
             }
         )
-    pd.DataFrame(fair_rows).to_csv(RESULTS_DIR / "task7_fairness.csv", index=False)
+    pd.DataFrame(fair_rows).to_csv(RESULTS_DIR / "churn_fairness.csv", index=False)
 
     # Misclassified cases: select 2 FN, 2 FP and 1 boundary case
     mis = pd.DataFrame(
@@ -397,7 +397,7 @@ def stage_extra():
     feature_cols = FEATURES
     selected = selected.join(X_test.assign(record_id=rid_test.values).set_index("record_id")[feature_cols], how="left")
     selected = selected.reset_index()
-    selected.to_csv(RESULTS_DIR / "task7_misclassified.csv", index=False)
+    selected.to_csv(RESULTS_DIR / "churn_misclassified.csv", index=False)
 
     # LR coefficients
     lr_model = models["LR"]
@@ -410,7 +410,7 @@ def stage_extra():
             "odds_ratio": np.exp(lr_clf.coef_[0]),
         }
     ).sort_values("coefficient", ascending=False)
-    coef_rows.to_csv(RESULTS_DIR / "task7_lr_coefficients.csv", index=False)
+    coef_rows.to_csv(RESULTS_DIR / "churn_lr_coefficients.csv", index=False)
 
     # RF permutation importance
     rf_model = models["RF"]
@@ -419,20 +419,20 @@ def stage_extra():
     )
     pd.DataFrame(
         {"feature": X_test.columns, "mean_importance": pi.importances_mean, "std_importance": pi.importances_std}
-    ).sort_values("mean_importance", ascending=False).to_csv(RESULTS_DIR / "task7_rf_importance.csv", index=False)
+    ).sort_values("mean_importance", ascending=False).to_csv(RESULTS_DIR / "churn_rf_importance.csv", index=False)
 
     # Decision tree rules
     dt_model = models["DT"]
     dt_clf = dt_model.named_steps["model"]
     rules = export_text(dt_clf, feature_names=list(X_train.columns), decimals=4, show_weights=True)
-    (RESULTS_DIR / "task7_tree_rules.txt").write_text(rules, encoding="utf-8")
+    (RESULTS_DIR / "churn_tree_rules.txt").write_text(rules, encoding="utf-8")
 
     # MLP training curves
     mlp_clf = models["MLP"].named_steps["model"]
     mlp_curve = pd.DataFrame({"epoch": np.arange(1, len(mlp_clf.loss_curve_) + 1), "train_loss": mlp_clf.loss_curve_})
     if hasattr(mlp_clf, "validation_scores_") and mlp_clf.validation_scores_ is not None:
         mlp_curve["val_accuracy"] = mlp_clf.validation_scores_
-    mlp_curve.to_csv(RESULTS_DIR / "task7_mlp_curve.csv", index=False)
+    mlp_curve.to_csv(RESULTS_DIR / "churn_mlp_curve.csv", index=False)
 
     # KNN self vs sklearn
     knn_model = models["KNN"]
@@ -461,7 +461,7 @@ def stage_extra():
             {"metric": "weights", "value": knn_self.weights},
             {"metric": "metric_distance", "value": knn_self.metric},
         ]
-    ).to_csv(RESULTS_DIR / "task7_knn_consistency.csv", index=False)
+    ).to_csv(RESULTS_DIR / "churn_knn_consistency.csv", index=False)
 
     # SVM kernel comparison (5-fold CV on training, fixed C=1, gamma=scale)
     from sklearn.svm import SVC
@@ -495,7 +495,7 @@ def stage_extra():
                 "f1_mean": float(cvres["test_f1"].mean()),
             }
         )
-    pd.DataFrame(kernel_rows).to_csv(RESULTS_DIR / "task7_svm_kernels.csv", index=False)
+    pd.DataFrame(kernel_rows).to_csv(RESULTS_DIR / "churn_svm_kernels.csv", index=False)
 
     # Imbalance strategies on LR and RF using 5-fold CV on training.
     # We run the folds manually so SMOTENC is applied only inside each
@@ -505,7 +505,7 @@ def stage_extra():
     from sklearn.ensemble import RandomForestClassifier
 
     cat_idx = [FEATURES.index(c) for c in CATEGORICAL_COLUMNS]
-    best_params = json.loads((RESULTS_DIR / "task7_model_params.json").read_text(encoding="utf-8"))
+    best_params = json.loads((RESULTS_DIR / "churn_model_params.json").read_text(encoding="utf-8"))
     lr_params = best_params["LR"]["best_params"]
     rf_params = best_params["RF"]["best_params"]
     lr_c = lr_params.get("model__C", 1.0)
@@ -558,7 +558,7 @@ def stage_extra():
                 }
             )
             LOGGER.info("IMBALANCE %s/%s done", model_name, strategy_name)
-    pd.DataFrame(imbalance_rows).to_csv(RESULTS_DIR / "task7_imbalance.csv", index=False)
+    pd.DataFrame(imbalance_rows).to_csv(RESULTS_DIR / "churn_imbalance.csv", index=False)
 
     # SVM C/gamma grid results from a fresh grid search on full training
     from sklearn.model_selection import GridSearchCV
@@ -575,7 +575,7 @@ def stage_extra():
     gs.fit(X_train, y_train)
     grid_df = pd.DataFrame(gs.cv_results_)
     keep = ["param_model__C", "param_model__gamma", "mean_test_score", "std_test_score", "rank_test_score"]
-    grid_df[keep].to_csv(RESULTS_DIR / "task7_svm_grid.csv", index=False)
+    grid_df[keep].to_csv(RESULTS_DIR / "churn_svm_grid.csv", index=False)
 
     # Learning curve for the best model
     best_pipe = models[best_model]
@@ -597,14 +597,14 @@ def stage_extra():
             "valid_mean": valid_scores.mean(axis=1),
             "valid_std": valid_scores.std(axis=1, ddof=1),
         }
-    ).to_csv(RESULTS_DIR / "task7_learning_curve.csv", index=False)
+    ).to_csv(RESULTS_DIR / "churn_learning_curve.csv", index=False)
 
     # Calibration curve for best model on test
     from sklearn.calibration import calibration_curve
 
     frac_pos, mean_pred = calibration_curve(y_test, best_prob, n_bins=10, strategy="quantile")
     pd.DataFrame({"mean_pred": mean_pred, "fraction_pos": frac_pos}).to_csv(
-        RESULTS_DIR / "task7_calibration.csv", index=False
+        RESULTS_DIR / "churn_calibration.csv", index=False
     )
 
     LOGGER.info("EXTRA DONE in %.1fs", time.time() - t0)
@@ -631,4 +631,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 

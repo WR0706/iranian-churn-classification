@@ -42,17 +42,17 @@ python code/main.py --stage figures   # 生成 11 幅图（PDF + 300 dpi PNG）
 
 ## 4. 输出
 
-- `../results/task7_metrics.csv`：CV 与测试集指标
-- `../results/task7_cv.csv`：每一折指标
-- `../results/task7_oof.csv`：训练集 OOF 预测
-- `../results/task7_test_predictions.csv`：测试集预测
-- `../results/task7_model_params.json`：最终超参数
-- `../results/task7_threshold_cost.csv` / `task7_threshold_summary.csv`
-- `../results/task7_imbalance.csv`：类别权重 vs SMOTE（LR / RF）
-- `../results/task7_significance.csv`、`task7_svm_kernels.csv`、`task7_knn_consistency.csv`
-- `../results/task7_lr_coefficients.csv`、`task7_rf_importance.csv`、`task7_tree_rules.txt`
+- `../results/churn_metrics.csv`：CV 与测试集指标
+- `../results/churn_cv.csv`：每一折指标
+- `../results/churn_oof.csv`：训练集 OOF 预测
+- `../results/churn_test_predictions.csv`：测试集预测
+- `../results/churn_model_params.json`：最终超参数
+- `../results/churn_threshold_cost.csv` / `churn_threshold_summary.csv`
+- `../results/churn_imbalance.csv`：类别权重 vs SMOTE（LR / RF）
+- `../results/churn_significance.csv`、`churn_svm_kernels.csv`、`churn_knn_consistency.csv`
+- `../results/churn_lr_coefficients.csv`、`churn_rf_importance.csv`、`churn_tree_rules.txt`
 - `../figures/fig_3_1.*`、`fig_6_1.*` … `fig_6_10.*`
-- `../results/task7_run_log.txt`：运行日志
+- `../results/churn_run_log.txt`：运行日志
 
 ## 5. 关键设计
 
@@ -68,4 +68,5 @@ python code/main.py --stage figures   # 生成 11 幅图（PDF + 300 dpi PNG）
 
 若从干净环境复现，先确认 `../data/iranian_churn.csv` 的 SHA256 与上文一致，再执行
 `python code/main.py --stage all`。每个数值均可在 `results/` 找到对应 CSV。
+
 

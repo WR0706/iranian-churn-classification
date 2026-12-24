@@ -69,8 +69,8 @@ def _save(fig, name: str):
 
 
 def fig_3_1():
-    q = pd.read_csv(RESULTS_DIR / "task7_data_quality.csv")
-    summary = json.loads((RESULTS_DIR / "task7_summary.json").read_text(encoding="utf-8"))
+    q = pd.read_csv(RESULTS_DIR / "churn_data_quality.csv")
+    summary = json.loads((RESULTS_DIR / "churn_summary.json").read_text(encoding="utf-8"))
     raw, clean = q.iloc[0], q.iloc[1]
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.2))
     ax = axes[0]
@@ -146,7 +146,7 @@ def fig_6_1():
 
 
 def _read_preds():
-    return pd.read_csv(RESULTS_DIR / "task7_test_predictions.csv")
+    return pd.read_csv(RESULTS_DIR / "churn_test_predictions.csv")
 
 
 def fig_6_2():
@@ -195,7 +195,7 @@ def fig_6_3():
 
 
 def fig_6_4():
-    metrics = pd.read_csv(RESULTS_DIR / "task7_metrics.csv").set_index("model").loc[MODELS]
+    metrics = pd.read_csv(RESULTS_DIR / "churn_metrics.csv").set_index("model").loc[MODELS]
     fig, axes = plt.subplots(1, 2, figsize=(8.2, 4.8))
     labels = [MODEL_LABELS[m] for m in MODELS]
     x = np.arange(len(MODELS))
@@ -223,7 +223,7 @@ def fig_6_4():
 
 
 def fig_6_5():
-    models = joblib.load(RESULTS_DIR / "task7_models.joblib")
+    models = joblib.load(RESULTS_DIR / "churn_models.joblib")
     dt = models["DT"].named_steps["model"]
     fig, ax = plt.subplots(figsize=(10.5, 4.8))
     plot_tree(
@@ -280,13 +280,13 @@ def fig_6_6():
 
 
 def fig_6_7():
-    grid = pd.read_csv(RESULTS_DIR / "task7_svm_grid.csv")
+    grid = pd.read_csv(RESULTS_DIR / "churn_svm_grid.csv")
     grid["C"] = grid["param_model__C"].astype(float)
     grid["gamma"] = grid["param_model__gamma"].astype(str)
     pivot = grid.pivot_table(index="gamma", columns="C", values="mean_test_score")
     order = ["scale", "0.01", "0.1"]
     pivot = pivot.reindex([g for g in order if g in pivot.index])
-    lc = pd.read_csv(RESULTS_DIR / "task7_learning_curve.csv")
+    lc = pd.read_csv(RESULTS_DIR / "churn_learning_curve.csv")
     fig, axes = plt.subplots(1, 2, figsize=(9.0, 3.6))
     ax = axes[0]
     im = ax.imshow(pivot.values, cmap="viridis", aspect="auto", vmin=np.nanmin(pivot.values), vmax=np.nanmax(pivot.values))
@@ -316,7 +316,7 @@ def fig_6_7():
 
 
 def fig_6_8():
-    curve = pd.read_csv(RESULTS_DIR / "task7_mlp_curve.csv")
+    curve = pd.read_csv(RESULTS_DIR / "churn_mlp_curve.csv")
     fig, axes = plt.subplots(1, 2, figsize=(8.2, 3.2))
     ax = axes[0]
     ax.plot(curve["epoch"], curve["train_loss"], marker="o", markersize=3, color="#1F78B4", label="训练损失")
@@ -339,12 +339,12 @@ def fig_6_8():
 
 
 def fig_6_9():
-    summary = json.loads((RESULTS_DIR / "task7_summary.json").read_text(encoding="utf-8"))
+    summary = json.loads((RESULTS_DIR / "churn_summary.json").read_text(encoding="utf-8"))
     model = summary["best_model_by_oof_pr_auc"]
-    tc = pd.read_csv(RESULTS_DIR / "task7_threshold_cost.csv")
+    tc = pd.read_csv(RESULTS_DIR / "churn_threshold_cost.csv")
     tc = tc[(tc["model"] == model) & (tc["cost_fn"] == 5) & (tc["cost_fp"] == 1)]
-    cal = pd.read_csv(RESULTS_DIR / "task7_calibration.csv")
-    metrics = pd.read_csv(RESULTS_DIR / "task7_metrics.csv").set_index("model")
+    cal = pd.read_csv(RESULTS_DIR / "churn_calibration.csv")
+    metrics = pd.read_csv(RESULTS_DIR / "churn_metrics.csv").set_index("model")
     fig, axes = plt.subplots(1, 3, figsize=(10.2, 3.2))
     ax = axes[0]
     ax.plot(tc["threshold"], tc["precision"], label="Precision", color="#1F78B4")
@@ -373,8 +373,8 @@ def fig_6_9():
 
 
 def fig_6_10():
-    lr = pd.read_csv(RESULTS_DIR / "task7_lr_coefficients.csv")
-    rf = pd.read_csv(RESULTS_DIR / "task7_rf_importance.csv")
+    lr = pd.read_csv(RESULTS_DIR / "churn_lr_coefficients.csv")
+    rf = pd.read_csv(RESULTS_DIR / "churn_rf_importance.csv")
     lr["abs"] = lr["coefficient"].abs()
     lr = lr.sort_values("abs", ascending=False).head(10).sort_values("coefficient")
     rf = rf.sort_values("mean_importance").tail(10)
@@ -412,4 +412,5 @@ def make_all_figures():
 
 if __name__ == "__main__":
     make_all_figures()
+
 
